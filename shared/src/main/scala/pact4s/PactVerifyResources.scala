@@ -115,7 +115,11 @@ trait PactVerifyResources[F[+_]] {
         .toMap
     verifier.setProviderBranch(() => providerBranch.map(_.branch).getOrElse(""))
 
-    providerMethodInstance.foreach(instance => verifier.setProviderMethodInstance(_ => instance))
+    providerMethodInstance.foreach { instance =>
+      verifier.setProviderMethodInstance(_ => instance)
+      // pact-jvm no longer relies solely on classpath scanning, which finds nothing when the classpath is not file-based
+      verifier.setProviderMethodClasses(() => List[Class[?]](instance.getClass).asJava)
+    }
     verifier.setProjectGetProperty(p => resolveProperty(properties, p).orNull)
     verifier.setProjectHasProperty(name => resolveProperty(properties, name).isDefined)
     verifier.setProviderVersion(() => publishVerificationResults.map(_.providerVersion).getOrElse(""))
