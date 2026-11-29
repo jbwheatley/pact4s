@@ -6,13 +6,15 @@ on:
 
 name: Launch Scala Steward
 
+permissions: {}
+
 jobs:
   scala-steward:
     runs-on: ubuntu-latest
     name: Launch Scala Steward
     steps:
       - name: Launch Scala Steward
-        uses: scala-steward-org/scala-steward-action@v2
+        uses: scala-steward-org/scala-steward-action@3e5cae868160200afda12b57c150e56cede989ab # v2.97.0
         with:
           github-token: ${{ secrets.REPO_GITHUB_TOKEN }}
           branches: main
