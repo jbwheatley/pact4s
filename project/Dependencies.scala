@@ -2,7 +2,7 @@ import sbt._
 
 object Dependencies {
 
-  val mockito = "5.24.0"
+  val mockito = "5.25.0"
 
   val pactJvm = "4.7.7"
 
@@ -12,7 +12,7 @@ object Dependencies {
 
   val collectionCompat = "2.14.0"
 
-  val sourcecode = "0.4.4"
+  val sourcecode = "0.4.6"
 
   val _circe = "0.14.17"
 
