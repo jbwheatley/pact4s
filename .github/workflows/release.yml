@@ -16,7 +16,7 @@ jobs:
           java-version: 21
           cache: sbt
       - uses: sbt/setup-sbt@v1 #https://eed3si9n.com/setup-sbt/
-      - run: sbt ci-release
+      - run: sbt --server ci-release
         env:
           PGP_PASSPHRASE: ${{ secrets.PGP_PASSPHRASE }}
           PGP_SECRET: ${{ secrets.PGP_SECRET }}

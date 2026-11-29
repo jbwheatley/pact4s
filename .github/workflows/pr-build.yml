@@ -24,4 +24,4 @@ jobs:
           java-version: 21
           cache: sbt
       - uses: sbt/setup-sbt@v1 #https://eed3si9n.com/setup-sbt/
-      - run: sbt ${{ matrix.command }}
+      - run: sbt --server ${{ matrix.command }}
