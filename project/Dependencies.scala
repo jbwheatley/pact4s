@@ -12,7 +12,7 @@ object Dependencies {
 
   val collectionCompat = "2.14.0"
 
-  val sourcecode = "0.4.4"
+  val sourcecode = "0.4.6"
 
   val _circe = "0.14.17"
 
