@@ -3,7 +3,7 @@ import sbt.Keys.*
 val scala212         = "2.12.21"
 val scala213         = "2.13.18"
 val scala2Versions   = Seq(scala212, scala213)
-val scala3           = "3.3.8"
+val scala3           = "3.3.9"
 val allScalaVersions = Seq(scala212, scala213, scala3)
 
 inThisBuild(
@@ -46,7 +46,9 @@ lazy val shared =
     .settings(
       name := "pact4s-core",
       libraryDependencies ++= Dependencies.shared,
-      scalacOptions += "-Wconf:cat=deprecation:i"
+      scalacOptions += "-Wconf:cat=deprecation:i",
+      // Scala 3 sees the Java VerificationResult as sealed, Scala 2 doesn't, so PactVerifyResources needs a fallback case on 2.x only
+      scalacOptions ++= (if (scalaBinaryVersion.value == "3") Seq("-Wconf:msg=Unreachable case:s") else Nil)
     )
     .dependsOn(models)
     .dependsOn(circe % "test->test")
