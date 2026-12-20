@@ -26,7 +26,7 @@ object Dependencies {
 
   val _munit = "1.3.6"
 
-  val _zio = "2.1.27"
+  val _zio = "2.1.28"
 
   val munitCatsEffect = "2.2.1"
 
