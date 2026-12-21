@@ -2,6 +2,9 @@ name: Publish Test Pacts
 
 on:
   workflow_dispatch:
+  schedule:
+    # The test broker purges old pacts, so re-publish them weekly (Mondays 02:00 UTC)
+    - cron: "0 2 * * 1"
 
 permissions:
   contents: read
