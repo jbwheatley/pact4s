@@ -584,6 +584,9 @@ the following checklist:
 - You've run `sbt commitCheck` to check formatting, headers, and run all the test suites across all scala versions. 
 - Feature parity between the various library implementations is maintained.
 
+Broker verification tests rely on pacts published to a public test broker, which are re-published weekly by a scheduled workflow. If CI fails with
+`There are no consumers to verify for provider`, see [publishing test pacts](./docs/publishing-test-pacts.md).
+
 ---
 
 ## Adopters
